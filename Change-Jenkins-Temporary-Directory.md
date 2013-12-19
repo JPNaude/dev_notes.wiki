@@ -4,7 +4,7 @@ Disk space is too low. Only 0.519GB left on /tmp.
 
 One possible fix is to change the temporary directory of the master node. This page describes how to do that on Ubuntu 12.04 (or one way at least, could not find another way which actually works)
 
-###### Update the jenkins.conf file
+##### Update the jenkins.conf file
 
 1. vi /etc/init.d/jenkins
 
@@ -22,7 +22,7 @@ do_start()
     # ...
 }
 ```
-###### Restart Jenkins
+##### Restart Jenkins
 
 sudo /etc/init.d/jenkins restart
 
