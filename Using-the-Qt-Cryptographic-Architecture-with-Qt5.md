@@ -75,8 +75,6 @@ Available Providers:
   qca-softstore                           
 ```
 
-We don't care about the ASSERT.
-
 ## Using in a Qt application
 
 
