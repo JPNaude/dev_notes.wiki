@@ -24,7 +24,7 @@ make install
 /sbin/ldconfig, if necessary
 ```
 
-* Run CMake on /CMakeLists.txt. The CMake log will have some important information:
+* Run CMake on /CMakeLists.txt. I've used Qt Creator and set the build directory to be the same as the repository in the Qt Creator CMake Wizard. The CMake log will have some important information:
   * It found Doxygen
   * Its being built with Qt5 support.
   * It found Open SSL
@@ -43,20 +43,20 @@ make install
 -- Looking for EVP_aes_128_ctr - not found
 -- Configuring done
 -- Generating done
--- Build files have been written to: D:/work/software/public/qca-build
+-- Build files have been written to: D:/work/software/public/qca
 ```
 
 * Next run make.
-* The dlls were not all placed in the expected /build_dir/bin folder:
-  * qca(d).dll is placed in /build_dir/src
-  * qca-ossl(d).dll is placed in /build_dir/lib/qca/crypto
+* The dlls were not all placed in the expected /bin folder:
+  * qca(d).dll is placed in /src
+  * qca-ossl(d).dll is placed in /lib/qca/crypto
 * To generate the documentation, I had to edit the generated doxyfile.ini by replacing @CMAKE_SOURCE_DIR@ with the path to the QCA repository. To start generation, just run "doxygen doxyfile.in".
-* To test if the build was successful, run the qcatool.exe in /build_dir/bin. Running "qcatool plugins" will provide information about available providers:
+* To test if the build was successful, run the qcatool.exe in /bin. Running "qcatool plugins" will provide information about available providers:
 
 ```                                    
 Qt Library Paths:                                
   D:/tools/qt/Qt5.1.0/5.1.0/msvc2012_64/plugins  
-  D:/work/software/public/qca-build/bin          
+  D:/work/software/public/qca/bin          
 Available Providers:                             
   (none)                                         
 ```
@@ -66,7 +66,7 @@ Available Providers:
 ```                                    
 Qt Library Paths:
   D:/tools/qt/Qt5.1.0/5.1.0/msvc2012_64/plugins
-  D:/work/software/public/qca-build/bin
+  D:/work/software/public/qca/bin
 Available Providers:
   qca-logger
   qca-ossl
