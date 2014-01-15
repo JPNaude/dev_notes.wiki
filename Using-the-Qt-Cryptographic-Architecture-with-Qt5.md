@@ -4,7 +4,7 @@ The project website is very outdated, but the git repository is up to date and c
 
 ## Building on Windows 
 
-The details in this section are applicable to a 64-bit Windows 7 machine with Qt5.1.0 and MSVC 2012.
+The details in this section are applicable to a 64-bit Windows 7 machine with Q t5.1.0 and MSVC 2012.
 
 ### Getting Started & Environment Setup
 
@@ -50,7 +50,7 @@ make install
 3. The dlls were not all placed in the expected /build_dir/bin folder:
   * qca(d).dll is placed in /build_dir/src
   * qca-ossl(d).dll is placed in /build_dir/lib/qca/crypto
-4. To generate the documentation, just run "doxygen doxyfile.in".
+4. To generate the documentation, I had to edit the generated doxyfile.ini by replacing @CMAKE_SOURCE_DIR@ with the path to the QCA repository. To start generation, just run "doxygen doxyfile.in".
 5. To test if the build was successful, run the qcatool.exe in /build_dir/bin. Running "qcatool plugins will provide information about available providers:
 
 ```                                    
