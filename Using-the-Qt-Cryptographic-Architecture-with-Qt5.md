@@ -10,7 +10,7 @@ The details in this section are applicable to a 64-bit Windows 7 machine with Qt
 
 1. Git clone it from the following repository: git clone git://anongit.kde.org/qca.git
 2. If you don't have CMake, install it from [http://www.cmake.org/](http://www.cmake.org/). I used CMAKE 2.8.12.
-3. If you want documentation to be generated which is recommended since the project website is outdated, install [Doxygen](http://www.stack.nl/~dimitri/doxygen/) before running CMake. The doxyfile generated will automatically enable dot graphs for which [Graphviz](http://www.graphviz.org/) is also required.
+3. If you want documentation to be generated which is recommended since the project website is outdated, install [Doxygen](http://www.stack.nl/~dimitri/doxygen/) before running CMake. The doxyfile generated will automatically enable dot graphs for which [Graphviz](http://www.graphviz.org/) is also required. Furthermore, Latex (I used [Miktex distribution](http://www.miktex.org/)) and [Ghostscript](http://sourceforge.net/projects/ghostscript/files/latest/download) are required in order to generate the documentation.
 4. Also, depending on the plugins you want to use, install their dependencies. For the plugin provider of interest here (qca-ossl) the [OpenSSL](http://www.openssl.org/) is enough. For Windows, download binaries [here](http://slproweb.com/products/Win32OpenSSL.html). Make sure to download the developer package. I used a package called [Win64 OpenSSL v1.0.1f](http://slproweb.com/download/Win64OpenSSL-1_0_1f.exe) (16Mb). Make sure that you have the [64-bit Visual C++ 2008 Redistributables](http://www.microsoft.com/en-sg/download/details.aspx?id=15336) installed before you try to run the OpenSSL installer.
 
 ### Building QCA
@@ -50,11 +50,10 @@ make install
 3. The dlls were not all placed in the expected /build_dir/bin folder:
   * qca(d).dll is placed in /build_dir/src
   * qca-ossl(d).dll is placed in /build_dir/lib/qca/crypto
-4. To test if the build was successful, run the qcatool.exe in /build_dir/bin. Running "qcatool plugins will provide information about available providers:
+4. To generate the documentation, just run "doxygen doxyfile.in".
+5. To test if the build was successful, run the qcatool.exe in /build_dir/bin. Running "qcatool plugins will provide information about available providers:
 
-```
-D:\work\software\public\qca-build\bin            
-λ qcatool plugins                                
+```                                    
 Qt Library Paths:                                
   D:/tools/qt/Qt5.1.0/5.1.0/msvc2012_64/plugins  
   D:/work/software/public/qca-build/bin          
