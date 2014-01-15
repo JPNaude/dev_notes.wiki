@@ -51,7 +51,7 @@ make install
   * qca(d).dll is placed in /build_dir/src
   * qca-ossl(d).dll is placed in /build_dir/lib/qca/crypto
 4. To generate the documentation, I had to edit the generated doxyfile.ini by replacing @CMAKE_SOURCE_DIR@ with the path to the QCA repository. To start generation, just run "doxygen doxyfile.in".
-5. To test if the build was successful, run the qcatool.exe in /build_dir/bin. Running "qcatool plugins will provide information about available providers:
+5. To test if the build was successful, run the qcatool.exe in /build_dir/bin. Running "qcatool plugins" will provide information about available providers:
 
 ```                                    
 Qt Library Paths:                                
@@ -60,6 +60,22 @@ Qt Library Paths:
 Available Providers:                             
   (none)                                         
 ```
+
+6. The first go indicates that no providers exists. To get some debug information, add the "--debug" switch to the qcatool command. It indicated us that no "crypto" directory exists. Therefore, copy the /build_dir/lib/qca/crypto directory into /build_dir/bin, and make sure your qca(d).dll file is either in the path, or copy it to the same directory. ALSO, make sure the /bin directory of your OpenSSL installation is in your system's PATH environment variable. Run the command again, this time it gives:
+
+```                                    
+Qt Library Paths:
+  D:/tools/qt/Qt5.1.0/5.1.0/msvc2012_64/plugins
+  D:/work/software/public/qca-build/bin
+Available Providers:
+  qca-logger
+  qca-ossl
+    This product includes cryptographic software written by Eric Young
+    (eay@cryptsoft.com)
+  qca-softstore                           
+```
+
+We don't care about the ASSERT.
 
 ## Using in a Qt application
 
