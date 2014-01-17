@@ -83,7 +83,8 @@ The details in this section are applicable to a 64-bit Ubuntu 12.04 machine with
 ### Getting Started & Environment Setup
 
 * We assume Qt 5.1.0 and GCC is up and ready to use.
-* Install CMake: sudo apt-get install cmake
+* Install CMake (not at least v2.8.8 is needed to support Qt5, thus for me "sudo apt-get install cmake" did not work yet since that is still v2.8.7). 
+  * Get the latest install package. For example: wget http://www.cmake.org/files/v2.8/cmake-2.8.12.1-IRIX64-64.sh
 * Check that you have OpenSSL dev libraries install (libssl-dev): apt-cache search libssl | grep SSL
 
 ```
@@ -134,7 +135,7 @@ CMake Error at /usr/share/cmake-2.8/Modules/FindPackageHandleStandardArgs.cmake:
   "4.7.0")
 ```
 
-To fix 
+To fix this.
 
 * Run cmake again. The CMake log will now contain some important information:
   * It found Doxygen
@@ -158,34 +159,7 @@ To fix
 -- Build files have been written to: D:/work/software/public/qca
 ```
 
-* Next run make.
-* The dlls were not all placed in the expected /bin folder:
-  * qca(d).dll is placed in /src
-  * qca-ossl(d).dll is placed in /lib/qca/crypto
-* To generate the documentation, I had to edit the generated doxyfile.ini by replacing @CMAKE_SOURCE_DIR@ with the path to the QCA repository. To start generation, just run "doxygen doxyfile.in".
-* To test if the build was successful, run the qcatool.exe in /bin. Running "qcatool plugins" will provide information about available providers:
 
-```                                    
-Qt Library Paths:                                
-  D:/tools/qt/Qt5.1.0/5.1.0/msvc2012_64/plugins  
-  D:/work/software/public/qca/bin          
-Available Providers:                             
-  (none)                                         
-```
-
-* The first go indicates that no providers exists. To get some debug information, add the "--debug" switch to the qcatool command. It indicated us that no "crypto" directory exists. Therefore, copy the /build_dir/lib/qca/crypto directory into /build_dir/bin, and make sure your qca(d).dll file is either in the path, or copy it to the same directory. ALSO, make sure the /bin directory of your OpenSSL installation is in your system's PATH environment variable. Run the command again, this time it gives:
-
-```                                    
-Qt Library Paths:
-  D:/tools/qt/Qt5.1.0/5.1.0/msvc2012_64/plugins
-  D:/work/software/public/qca/bin
-Available Providers:
-  qca-logger
-  qca-ossl
-    This product includes cryptographic software written by Eric Young
-    (eay@cryptsoft.com)
-  qca-softstore                           
-```
 
 ## Using in a Qt application
 
