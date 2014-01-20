@@ -76,7 +76,7 @@ Available Providers:
   qca-softstore                           
 ```
 
-## Building on Linux (Ubuntu) (Work in progress...)
+## Building on Linux (Ubuntu)
 
 The details in this section are applicable to a 64-bit Ubuntu 12.04 machine with Qt 5.1.0 and GCC v4.6.3.
 
@@ -135,32 +135,65 @@ CMake Error at /usr/share/cmake-2.8/Modules/FindPackageHandleStandardArgs.cmake:
   "4.7.0")
 ```
 
-To fix this.
+To fix this, I had to add the following line right to the top of the CMakeLists.txt file in the QCA folder:
+
+```
+set (CMAKE_PREFIX_PATH "/opt/Qt/5.1.0/gcc_64")
+```
+
+Where the path obviously pointed to my Qt5 install.
 
 * Run cmake again. The CMake log will now contain some important information:
-  * It found Doxygen
   * Its being built with Qt5 support.
   * It found Open SSL
 
 ```
 -- Found Doxygen: d:/tools/doxygen/bin/doxygen.exe (found version "1.8.6") 
 -- Building with Qt5 support
--- Checking for certstore..
--- Using built in certstore.
--- certstore path: D:/work/software/public/qca/certs/rootcerts.pem
--- mlock(2) does not take a void *
--- Found OpenSSL: optimized;d:/tools/OpenSSL-Win64/lib/VC/ssleay32MD.lib;debug;d:/tools/OpenSSL-Win64/lib/VC/ssleay32MDd.lib;optimized;d:/tools/OpenSSL-Win64/lib/VC/libeay32MD.lib;debug;d:/tools/OpenSSL-Win64/lib/VC/libeay32MDd.lib (found version "1.0.0l") 
--- Looking for EVP_md2
--- Looking for EVP_md2 - not found
--- Looking for EVP_aes_128_ctr
--- Looking for EVP_aes_128_ctr - not found
--- Configuring done
--- Generating done
--- Build files have been written to: D:/work/software/public/qca
+.
+.
+.
+-- Found OpenSSL: /usr/lib/x86_64-linux-gnu/libssl.so;/usr/lib/x86_64-linux-gnu/libcrypto.so (found version "1.0.1") 
+.
+.
+.
+etc.
 ```
 
+* After it built, cd into /bin and run "./qcatool version". You should see something like this:
 
+```
+qcatool version 2.1.0 by Justin Karneges
+Using QCA version 2.1.0
+```
 
-## Using in a Qt application
+* Next, run: "./qcatool plugins". You should see something like this:
+
+```
+Qt Library Paths:
+  /opt/Qt/5.1.0/gcc_64/plugins
+  /home/plunify/qt/qca/bin
+Available Providers:
+  (none)
+```
+
+* To fix the (none) under providers, we need to copy the /lib/qca/crypto directory into /bin. Thus, from within /bin use "cp ../lib/qca/crypto/ . -r". 
+* Run "./qcatool plugins" again:
+
+```
+Qt Library Paths:
+  /opt/Qt/5.1.0/gcc_64/plugins
+  /home/plunify/qt/qca/bin
+Available Providers:
+  qca-gcrypt
+  qca-gnupg
+  qca-logger
+  qca-ossl
+    This product includes cryptographic software written by Eric Young
+    (eay@cryptsoft.com)
+  qca-softstore
+```
+
+Notice that the provider plugins are now loaded, most importantly the qca-ossl provider.
 
 
