@@ -76,7 +76,7 @@ Available Providers:
   qca-softstore                           
 ```
 
-## Building on Linux (Ubuntu)
+## Building on Linux (Ubuntu) (Work in progress...)
 
 The details in this section are applicable to a 64-bit Ubuntu 12.04 machine with Qt 5.1.0 and GCC v4.6.3.
 
@@ -84,7 +84,7 @@ The details in this section are applicable to a 64-bit Ubuntu 12.04 machine with
 
 * We assume Qt 5.1.0 and GCC is up and ready to use.
 * Install CMake (not at least v2.8.8 is needed to support Qt5, thus for me "sudo apt-get install cmake" did not work yet since that is still v2.8.7). 
-  * Get the latest install package. For example: wget http://www.cmake.org/files/v2.8/cmake-2.8.12.1-IRIX64-64.sh
+  * Get the latest install package. For example: "wget http://www.cmake.org/files/v2.8/cmake-2.8.12.1-Linux-i386.sh"
 * Check that you have OpenSSL dev libraries install (libssl-dev): apt-cache search libssl | grep SSL
 
 ```
