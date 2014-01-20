@@ -160,6 +160,7 @@ Where the path obviously pointed to my Qt5 install.
 etc.
 ```
 
+* Next, run "make".
 * After it built, cd into /bin and run "./qcatool version". You should see something like this:
 
 ```
