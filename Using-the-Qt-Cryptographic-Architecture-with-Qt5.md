@@ -76,6 +76,8 @@ Available Providers:
   qca-softstore                           
 ```
 
+* By default, QCA and plugins are built in debug mode. To build in release mode, remove the CMakeCache.txt and add "-DCMAKE_BUILD_TYPE=Release" to the arguments in the Qt Creator CMake Wizard.
+
 ## Building on Linux (Ubuntu)
 
 The details in this section are applicable to a 64-bit Ubuntu 12.04 machine with Qt 5.1.0 and GCC v4.6.3.
