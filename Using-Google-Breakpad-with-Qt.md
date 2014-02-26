@@ -375,6 +375,7 @@ unix:QMAKE_CXXFLAGS+=-g
 
 ```C++
 #include "crash_handler.h"
+#include <QStandardPaths>
 
 int buggyFunc() {
     delete reinterpret_cast<QString*>(0xFEE1DEAD);
@@ -384,11 +385,9 @@ int buggyFunc() {
 int main(int argc, char *argv[]) {
     QCoreApplication a(argc, argv);
 
-    #if defined(Q_OS_WIN32)
-    Breakpad::CrashHandler::instance()->Init("c:/");
-    #elif defined(Q_OS_LINUX)
-    Breakpad::CrashHandler::instance()->Init("/home/<username>/dump");
-    #endif
+    // We put the dumps in the user's home directory for this example:
+    Breakpad::CrashHandler::instance()->Init(QStandardPaths::writableLocation(QStandardPaths::HomeLocation));
+
     buggyFunc();
 
     return 0;
