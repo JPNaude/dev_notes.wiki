@@ -401,9 +401,7 @@ Exporting of the application symbols is OS dependent as far as I can tell.
 
 ## Windows
 
-* In the breakpad checkout, go to `src\tools\windows\binaries`. The `dump_syms.exe` application does the exporting for us. I had numerous issues in order to get `dump_syms` to work. Launching it greeted me with the following output:
-
-`If you get: CoCreateInstance CLSID_DiaSource failed (msdia80.dll unregistered?)`
+* In the breakpad checkout, go to `src\tools\windows\binaries`. The `dump_syms.exe` application does the exporting for us. I had numerous issues in order to get `dump_syms` to work. Launching it greeted me with the following output: `CoCreateInstance CLSID_DiaSource failed (msdia80.dll unregistered?)`
 
 To fix it the following worked for me (fix obtained from [here](http://www.chromium.org/developers/decoding-crash-dumps) under the "Decoding Windows crash dumps on Linux" section):
 
@@ -426,5 +424,33 @@ c:\Windows\system32\regsvr32 "c:\Program Files\Common Files\Microsoft Shared\VC\
 ## Linux
 
 # Analyzing a minidump
+
+## Windows
+
+I'm not sure if it is possible to properly analyze the dumps using the build in dump analysis applications found in the Debugging Tools for Windows set of tools. I could not manage to do this.
+
+Breakpad contains a small application which is intended to make sense out of the dump files.
+
+* In the breakpad checkout, go to `src\tools\windows\binaries`. 
+* Launch the `minidump_stackwalk.exe` with the dump file. 
+
+`minidump_stackwalk.exe ./<dump_file_name>.dmp <symbol_file_name>.sym`
+
+* The above command prints a bunch of very useful information to help debug crashes (loaded modules, details of OS on which crash happened, reason for the crash, stack traces for all active threads). I noticed that the stack trace did not contain line numbers which indicates that the debug symbols was not correctly loaded. Inspecting the top part of the output I found this line:
+
+`2014-02-26 11:49:53: simple_symbol_supplier.cc:171: INFO: No symbol file at <symbol_file_name>.sym/<app_exe_name>.pdb/BD6D3E40BCF34C77861B0EADF13A901C69/<symbol_file_name>.sym`
+
+* To fix it (sure there must be a better way, but must still figure it out> I had to do the following:
+
+1. Create directory in the `binaries` directory called `<app_exe_name>.pdb`.
+2. Inside this new directory, create another directory called (notice that I tood the hex characters from the above message) `BD6D3E40BCF34C77861B0EADF13A901C69`.
+3. Copy the symbol file into this new directory.
+4. Rerun the stack walk application like this: `minidump_stackwalk.exe ./<dump_file_name>.dmp .`
+
+* Looking at the output of `minidump_stackwalk.exe` now shows correct file numbers for the code in the Qt application.
+
+Still investigating how to optimize and understand this process better. 
+
+## Linux
 
 I used the following page as a reference: [http://www.chromium.org/developers/decoding-crash-dumps](http://www.chromium.org/developers/decoding-crash-dumps)
