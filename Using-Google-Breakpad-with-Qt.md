@@ -423,7 +423,26 @@ c:\Windows\system32\regsvr32 "c:\Program Files\Common Files\Microsoft Shared\VC\
 
 ## Linux
 
-# Analyzing a minidump
+For this I used the "Get the debugging symbols" section on [http://www.chromium.org/developers/decoding-crash-dumps](http://www.chromium.org/developers/decoding-crash-dumps) as a reference.
+
+The following steps were required from the breakpad checkout directory:
+
+* `./configure`
+* `make`
+* `cd src/tools/linux/dump_syms`
+* `./dump_syms <path_to_build_dir>/<lib_name>.so > <lib_name>.sym`
+
+This command produced some warning, although it did not seem to break anything downstream.
+
+```
+<path_to_build_dir>/<lib_name>.so, section '.eh_frame': the call frame entry at offset 0x18 uses a DWARF expression to describe how to recover register '.cfa',  but this translator cannot yet translate DWARF expressions to Breakpad postfix expressions
+```
+
+* That's it. This .sym file will be used when analyzing the minidump. 
+
+Note that dump_syms uses a library, not the main application.
+
+# Analyzing the minidump
 
 ## Windows
 
