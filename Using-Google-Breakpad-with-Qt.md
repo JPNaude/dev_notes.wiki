@@ -394,8 +394,7 @@ int main(int argc, char *argv[]) {
 }
 ```
 
-* Run the application. It will crash and produce crash dump file in the path specified during the Init call. For example: `c:\000f33d4-9ea4-493e-b06c-3362bd202147.dmp`
-
+* Run the application. It will crash and produce crash dump file in the path specified during the Init call. 
 * The above dump file + the symbol file (see next section) is used to debug the crash (see last section).
 
 # Exporting the application's symbols
@@ -486,3 +485,5 @@ The following steps were required from the breakpad checkout directory:
 # General Notes
 
 * Because of the placements of symbol files on Windows, I recommend to do analysis of dump files on Linux machine. The stack walker allows you to view dumps generated on any operating system, as long as you have the correct symbol files for the OS in place.
+
+* To change the path where the dump is placed (instead of something like this `000f33d4-9ea4-493e-b06c-3362bd202147.dmp` to for example `my_app_timestamp.dmp`, edit `MinidumpDescriptor::UpdatePath()` in `/src/client/linux/handler/minidump_descriptor.cc`.  
