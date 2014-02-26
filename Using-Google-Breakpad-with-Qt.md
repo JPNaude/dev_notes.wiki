@@ -427,9 +427,9 @@ c:\Windows\system32\regsvr32 "c:\Program Files\Common Files\Microsoft Shared\VC\
 
 ## Windows
 
-I'm not sure if it is possible to properly analyze the dumps using the build in dump analysis applications found in the Debugging Tools for Windows set of tools. I could not manage to do this.
+I'm not sure if it is possible to properly analyze the dumps using the build in dump analysis applications found in the Debugging Tools for Windows set of tools since as far as I could figure out the Windows dump and Breakpad formats does not match exactly. 
 
-Breakpad contains a small application which is intended to make sense out of the dump files.
+Breakpad does however contains a small application which is intended to make sense out of the dump files.
 
 * In the breakpad checkout, go to `src\tools\windows\binaries`. 
 * Launch the `minidump_stackwalk.exe` with the dump file. 
@@ -440,7 +440,7 @@ Breakpad contains a small application which is intended to make sense out of the
 
 `2014-02-26 11:49:53: simple_symbol_supplier.cc:171: INFO: No symbol file at <symbol_file_name>.sym/<app_exe_name>.pdb/BD6D3E40BCF34C77861B0EADF13A901C69/<symbol_file_name>.sym`
 
-* To fix it (sure there must be a better way, but must still figure it out> I had to do the following:
+* To fix it (sure there must be a better way, but must still figure it out) I had to do the following:
 
 1. Create directory in the `binaries` directory called `<app_exe_name>.pdb`.
 2. Inside this new directory, create another directory called (notice that I tood the hex characters from the above message) `BD6D3E40BCF34C77861B0EADF13A901C69`.
