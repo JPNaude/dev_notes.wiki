@@ -127,4 +127,4 @@ int main(int argc, char *argv[]) {
 
 ## Windows Example
 
-I haven't explored stacktraces on Windows but it is possible. However, using Google Breakpad and Minidumps as discussed above is a better solution.
+I haven't explored stack traces on Windows but it is possible. However, using Google Breakpad and Minidumps as discussed at the beginning of this page is a better solution.
