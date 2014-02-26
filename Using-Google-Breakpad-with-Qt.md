@@ -2,23 +2,23 @@
 
 Google Breakpad is a cross platform crash handler which generates minidumps when your application crash. Users can send these minidumps to you and it contains valuable information allowing you to figure out why it crashed on them. More information on the [Google Breakpad](https://code.google.com/p/google-breakpad/) project page.
 
-This page contains notes I made while implementing a Google Breakpad based crash handler for a Qt application. The implementation was done and tested on both Windows 7 and Linux (Ubuntu 12.0.4 and CentOs 5.6) using SVN revision 1281 of the Google Breakpad repository.
+This page contains notes I made while implementing a Google Breakpad based crash handler for a Qt 5.1.1 C++ application. The implementation was done and tested on both Windows 7 (MSVC Express 2010) and Linux (Ubuntu 12.0.4 and CentOs 5.6) using SVN revision 1281 of the Google Breakpad repository.
 
 The implementation is roughly based on [this blog post](http://blog.inventic.eu/2012/08/qt-and-google-breakpad/) so its a good reference to fall back to if this page is unclear. All references to other operating systems were removed (Mac etc.).
 
 If something is wrong in the article or if I am not understanding something correctly, please file a bug against this article or feel free to edit the wiki page. 
 
-# Integration into your application
+# Integration into the Qt application
 
-* Start by doing a svn checkout of the Google Breakpad sources:
+* Svn checkout the Google Breakpad sources:
 
 `svn checkout http://google-breakpad.googlecode.com/svn/trunk/ google-breakpad-read-only`
 
-* Create a directory called /crashhandler in your application's source directory. 
-* Create a new class in this directory called crash_handler. The header and source file contents looks like this:
+* Create a directory called `crashhandler` in your application's source directory. 
+* Create a new class called `CrashHandler` in this directory. The header and source file contents looks like this:
 
-crash_handler.h
-```
+`crash_handler.h`
+```C++
 #pragma once
 #include <QtCore/QString>
  
@@ -42,8 +42,8 @@ namespace Breakpad {
 }
 ```
 
-crash_handler.cpp
-```
+`crash_handler.cpp`
+```C++
 #include "crash_handler.h"
 #include <QtCore/QDir>
 #include <QtCore/QProcess>
@@ -88,8 +88,6 @@ namespace Breakpad {
     bool DumpCallback(const wchar_t* _dump_dir,const wchar_t* _minidump_id,void* context,EXCEPTION_POINTERS* exinfo,MDRawAssertionInfo* assertion,bool success)
 #elif defined(Q_OS_LINUX)
     bool DumpCallback(const google_breakpad::MinidumpDescriptor &md,void *context, bool success)
-#elif defined(Q_OS_MAC)
-    bool DumpCallback(const char* _dump_dir,const char* _minidump_id,void *context, bool success)
 #endif
     {
         Q_UNUSED(context);
@@ -133,17 +131,6 @@ namespace Breakpad {
             /*context*/ 0,
             true,
             -1
-            );
-#elif defined(Q_OS_MAC)
-        std::string pathAsStr = dumpPath.toStdString();
-        pHandler = new google_breakpad::ExceptionHandler(
-            pathAsStr,
-            /*FilterCallback*/ 0,
-            DumpCallback,
-            /*context*/
-            0,
-            true,
-            NULL
             );
 #endif
     }
@@ -278,14 +265,166 @@ unix:SOURCES += $$PWD/src/common/convert_UTF.c
 unix:QMAKE_CXXFLAGS+=-g
 ```
 
-* If you prefer to check the breakpad sources into your main code repository to make building on multiple machines easier, only the above files are required instead of checking in everything contained in the breakpad repository. 
+* If you prefer to check the breakpad sources into your main code repository to make building on multiple machines easier, only the above files are required instead of checking in everything contained in the breakpad repository. The tree under our _crashhandler _directory should look like this:
 
-# Exporting your application's symbols
+```
+.
+├── crash_handler.cpp
+├── crash_handler.h
+├── crash_handler.pri
+└── src
+    ├── client
+    │   ├── linux
+    │   │   ├── crash_generation
+    │   │   │   ├── crash_generation_client.cc
+    │   │   │   └── crash_generation_client.h
+    │   │   ├── handler
+    │   │   │   ├── exception_handler.cc
+    │   │   │   ├── exception_handler.h
+    │   │   │   ├── minidump_descriptor.cc
+    │   │   │   └── minidump_descriptor.h
+    │   │   ├── log
+    │   │   │   ├── log.cc
+    │   │   │   └── log.h
+    │   │   └── minidump_writer
+    │   │       ├── cpu_set.h
+    │   │       ├── directory_reader.h
+    │   │       ├── line_reader.h
+    │   │       ├── linux_dumper.cc
+    │   │       ├── linux_dumper.h
+    │   │       ├── linux_ptrace_dumper.cc
+    │   │       ├── linux_ptrace_dumper.h
+    │   │       ├── minidump_writer.cc
+    │   │       ├── minidump_writer.h
+    │   │       └── proc_cpuinfo_reader.h
+    │   ├── minidump_file_writer.cc
+    │   ├── minidump_file_writer.h
+    │   ├── minidump_file_writer-inl.h
+    │   └── windows
+    │       ├── common
+    │       │   ├── auto_critical_section.h
+    │       │   └── ipc_protocol.h
+    │       ├── crash_generation
+    │       │   ├── crash_generation_client.cc
+    │       │   └── crash_generation_client.h
+    │       └── handler
+    │           ├── exception_handler.cc
+    │           └── exception_handler.h
+    ├── common
+    │   ├── basictypes.h
+    │   ├── convert_UTF.c
+    │   ├── convert_UTF.h
+    │   ├── linux
+    │   │   ├── eintr_wrapper.h
+    │   │   ├── elf_gnu_compat.h
+    │   │   ├── elfutils.cc
+    │   │   ├── elfutils.h
+    │   │   ├── elfutils-inl.h
+    │   │   ├── file_id.cc
+    │   │   ├── file_id.h
+    │   │   ├── guid_creator.cc
+    │   │   ├── guid_creator.h
+    │   │   ├── ignore_ret.h
+    │   │   ├── linux_libc_support.cc
+    │   │   ├── linux_libc_support.h
+    │   │   ├── memory_mapped_file.cc
+    │   │   ├── memory_mapped_file.h
+    │   │   ├── safe_readlink.cc
+    │   │   └── safe_readlink.h
+    │   ├── memory.h
+    │   ├── memory_range.h
+    │   ├── memory_range_unittest.cc
+    │   ├── scoped_ptr.h
+    │   ├── string_conversion.cc
+    │   ├── string_conversion.h
+    │   ├── using_std_string.h
+    │   └── windows
+    │       ├── guid_string.cc
+    │       ├── guid_string.h
+    │       ├── string_utils.cc
+    │       └── string_utils-inl.h
+    ├── google_breakpad
+    │   └── common
+    │       ├── breakpad_types.h
+    │       ├── minidump_cpu_amd64.h
+    │       ├── minidump_cpu_arm64.h
+    │       ├── minidump_cpu_arm.h
+    │       ├── minidump_cpu_mips.h
+    │       ├── minidump_cpu_ppc64.h
+    │       ├── minidump_cpu_ppc.h
+    │       ├── minidump_cpu_sparc.h
+    │       ├── minidump_cpu_x86.h
+    │       ├── minidump_exception_linux.h
+    │       ├── minidump_exception_mac.h
+    │       ├── minidump_exception_ps3.h
+    │       ├── minidump_exception_solaris.h
+    │       ├── minidump_exception_win32.h
+    │       ├── minidump_format.h
+    │       └── minidump_size.h
+    └── third_party
+        └── lss
+            └── linux_syscall_support.h
+```
 
-Exporting of application sym
+* Add `crash_handler.pri` to the Qt application's .pro file.
+* Add the required files to the Qt application's main file:
+
+```C++
+#include "crash_handler.h"
+
+int buggyFunc() {
+    delete reinterpret_cast<QString*>(0xFEE1DEAD);
+    return 0;
+}
+
+int main(int argc, char *argv[]) {
+    QCoreApplication a(argc, argv);
+
+    #if defined(Q_OS_WIN32)
+    Breakpad::CrashHandler::instance()->Init("c:/");
+    #elif defined(Q_OS_LINUX)
+    Breakpad::CrashHandler::instance()->Init("/home/<username>/dump");
+    #endif
+    buggyFunc();
+
+    return 0;
+}
+```
+
+* Run the application. It will crash and produce crash dump file in the path specified during the Init call. For example: `c:\000f33d4-9ea4-493e-b06c-3362bd202147.dmp`
+
+* The above dump file + the symbol file (see next section) is used to debug the crash (see last section).
+
+# Exporting the application's symbols
+
+Exporting of the application symbols is OS dependent as far as I can tell. 
 
 ## Windows
+
+* In the breakpad checkout, go to `src\tools\windows\binaries`. The `dump_syms.exe` application does the exporting for us. I had numerous issues in order to get `dump_syms` to work. Launching it greeted me with the following output:
+
+`If you get: CoCreateInstance CLSID_DiaSource failed (msdia80.dll unregistered?)`
+
+To fix it the following worked for me (fix obtained from [here](http://www.chromium.org/developers/decoding-crash-dumps) under the "Decoding Windows crash dumps on Linux" section):
+
+1. Download a copy of [msdia80.dll](http://www.dllme.com/download/dll-file/205365c3e4aa138c800936bdeca56c0f/msdia80.dll) and put it in `c:\Program Files\Common Files\Microsoft Shared\VC`.
+2. Download a version of dump_syms built against MSVC9 [here](https://bug669384.bugzilla.mozilla.org/attachment.cgi?id=545295) into the `binaries` directory and rename the file to `dump_sums_vc9.exe`.
+3. Next register all copies of msdia on the computer. I registered the following 3 files:
+
+```
+c:\Windows\system32\regsvr32 "c:\Program Files\Common Files\Microsoft Shared\VC\msdia80.dll"
+c:\Windows\system32\regsvr32 "c:\Program Files\Common Files\Microsoft Shared\VC\msdia90.dll"
+c:\Windows\system32\regsvr32 "c:\Program Files\Common Files\Microsoft Shared\VC\msdia100.dll"
+```
+
+* The symbol export process basically converts the .pdb file generated by MSVC into a .sym file used by Breakpad. Run the following command from the `binaries` directory:
+
+`dump_syms_vc9.exe <qt_app_build_path>\<app_exe_name>.pdb > <app_exe_name>.sym`
+
+* That's it. This .sym file will be used when analyzing the minidump.
 
 ## Linux
 
 # Analyzing a minidump
+
+I used the following page as a reference: [http://www.chromium.org/developers/decoding-crash-dumps](http://www.chromium.org/developers/decoding-crash-dumps)
