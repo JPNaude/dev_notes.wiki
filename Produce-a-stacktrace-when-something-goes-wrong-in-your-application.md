@@ -1,4 +1,4 @@
-The small application below shows how to get a C++ stack trace when your application crashes on Linux. See comments for explanations.
+The small application below shows how to get a C++ stack trace when your application crashes.
 
 **Note:** This really is a simple way which can help during debugging. To get strack traces etc. from deployed applications, it makes sense to use Minidumps instead as they contain must more verbose data to work with when trying to figure out why the application crashed. To generate Minidumps in a cross platform way, [Google Breakpad](https://code.google.com/p/google-breakpad/) is a good place to start.
 
@@ -8,7 +8,7 @@ In addition to the code snippet below, the following articles are useful resourc
 2. [Generating a Minidump](http://blog.aaronballman.com/2011/05/generating-a-minidump/)
 3. [Generating a Stack Crawl](http://blog.aaronballman.com/2011/04/generating-a-stack-crawl/)
 
-## Example Application
+## Example Application: Linux
 
 ```C++
 #include <stdio.h>
@@ -120,3 +120,7 @@ int main(int argc, char *argv[]) {
     return a.exec();
 }
 ```
+
+## Example Application: Windows
+
+I haven't explored stacktraces on Windows but it is possible. However, using Google Breakpad and Minidumps as discussed above is a better solution.
