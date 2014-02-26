@@ -8,7 +8,7 @@ In addition to the code snippet below, the following articles are useful resourc
 2. [Generating a Minidump](http://blog.aaronballman.com/2011/05/generating-a-minidump/)
 3. [Generating a Stack Crawl](http://blog.aaronballman.com/2011/04/generating-a-stack-crawl/)
 
-## Example Application: Linux
+## Linux Example
 
 ```C++
 #include <stdio.h>
@@ -102,25 +102,29 @@ int main(int argc, char *argv[]) {
 
     // For overview of signals: http://pubs.opengroup.org/onlinepubs/009696699/basedefs/signal.h.html
     // Or, see the definitions in signum.h: http://repo-genesis3.cbi.utsa.edu/crossref/ns-sli/usr/include/bits/signum.h.html
+
+    // For crashes, SIGSEV should be enough.
     installSignal(SIGSEGV);
-    installSignal(SIGBUS);
-    installSignal(SIGFPE);
-    installSignal(SIGILL);
-    installSignal(SIGINT);
-    installSignal(SIGPIPE);
-    installSignal(SIGQUIT);
-    installSignal(SIGTERM);
+
+    // But, you can install handlers for other signals as well:
+    //installSignal(SIGBUS);
+    //installSignal(SIGFPE);
+    //installSignal(SIGILL);
+    //installSignal(SIGINT);
+    //installSignal(SIGPIPE);
+    //installSignal(SIGQUIT);
+    //installSignal(SIGTERM);
     //installSignal(SIGTSTP); # This is Ctrl+Z, we need to ignore it. This is to send the process to the background (suspend).
-    installSignal(SIGTTIN);
-    installSignal(SIGTTOU);
-    installSignal(SIGSYS);
-    installSignal(SIGXCPU);
-    installSignal(SIGXFSZ);
+    //installSignal(SIGTTIN);
+    //installSignal(SIGTTOU);
+    //installSignal(SIGSYS);
+    //installSignal(SIGXCPU);
+    //installSignal(SIGXFSZ);
 
     return a.exec();
 }
 ```
 
-## Example Application: Windows
+## Windows Example
 
 I haven't explored stacktraces on Windows but it is possible. However, using Google Breakpad and Minidumps as discussed above is a better solution.
