@@ -482,3 +482,7 @@ The following steps were required from the breakpad checkout directory:
 
 * `cd src/processor`
 * `cd `
+
+# General Notes
+
+* Because of the placements of symbol files on Windows, I recommend to do analysis of dump files on Linux machine. The stack walker allows you to view dumps generated on any operating system, as long as you have the correct symbol files for the OS in place.
