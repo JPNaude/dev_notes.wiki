@@ -8,6 +8,8 @@ In addition to the code snippet below, the following articles are useful resourc
 2. [Generating a Minidump](http://blog.aaronballman.com/2011/05/generating-a-minidump/)
 3. [Generating a Stack Crawl](http://blog.aaronballman.com/2011/04/generating-a-stack-crawl/)
 
+## Example Application
+
 ```C++
 #include <stdio.h>
 #include <stdlib.h>
@@ -59,7 +61,9 @@ void crit_err_hdlr(int sig_num, siginfo_t * info, void * ucontext) {
 
     fprintf(stderr, "\n");
     FILE * backtraceFile;
-    QString backtraceFilePath = "/home/my_user/crash.txt;
+
+    // In this example we write the stacktrace to a file. However, we can also just fprintf to stderr (or do both).
+    QString backtraceFilePath = "/home/my_user/stacktrace.txt;
     backtraceFile = fopen(backtraceFilePath.toUtf8().data(),"w");
 
     if (sig_num == SIGSEGV)
