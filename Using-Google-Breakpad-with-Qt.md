@@ -188,6 +188,10 @@ namespace Breakpad {
 #
 # The required breakpad sources have been copied into /src in order to make
 # integration with the application smooth and easy.
+#
+# To use source from Google Breakpad SVN checkout instead, change $$PWD/src
+# to path where it was checked out. 
+#
 # ***************************************************************************
 
 HEADERS += $$PWD/crash_handler.h
@@ -265,7 +269,7 @@ unix:SOURCES += $$PWD/src/common/convert_UTF.c
 unix:QMAKE_CXXFLAGS+=-g
 ```
 
-* If you prefer to check the breakpad sources into your main code repository to make building on multiple machines easier, only the above files are required instead of checking in everything contained in the breakpad repository. The tree under our _crashhandler _directory should look like this:
+* (Optional) If you prefer to check the breakpad sources into your main code repository to make building on multiple machines easier, only the above files are required instead of checking in everything contained in the breakpad repository. The tree under our _crashhandler _directory should look like this:
 
 ```
 .
@@ -406,8 +410,9 @@ Exporting of the application symbols is OS dependent as far as I can tell.
 To fix it the following worked for me (fix obtained from [here](http://www.chromium.org/developers/decoding-crash-dumps) under the "Decoding Windows crash dumps on Linux" section):
 
 1. Download a copy of [msdia80.dll](http://www.dllme.com/download/dll-file/205365c3e4aa138c800936bdeca56c0f/msdia80.dll) and put it in `c:\Program Files\Common Files\Microsoft Shared\VC`.
-2. Download a version of dump_syms built against MSVC9 [here](https://bug669384.bugzilla.mozilla.org/attachment.cgi?id=545295) into the `binaries` directory and rename the file to `dump_sums_vc9.exe`.
-3. Next register all copies of msdia on the computer. I registered the following 3 files:
+2. Download a version of dump_syms built against MSVC9 [here](https://bug669384.bugzilla.mozilla.org/attachment.cgi?id=545295) into the `binaries` directory and rename the file to `dump_sums_vc9.exe`. It is also possible to build dump_syms manually, but I did not attempt it.
+3. Also download the following files and place them into the `binaries` directory as well: [cygstdc++-6.dll](http://hg.mozilla.org/build/tools/raw-file/755e58ebc9d4/breakpad/win32/cygstdc++-6.dll), [cyggcc_s-1.dll](http://hg.mozilla.org/build/tools/raw-file/755e58ebc9d4/breakpad/win32/cyggcc_s-1.dll) and [cygwin1.dll](http://hg.mozilla.org/build/tools/raw-file/755e58ebc9d4/breakpad/win32/cygwin1.dll). 
+4. Next register all copies of msdia on the computer. I registered the following 3 files:
 
 ```
 c:\Windows\system32\regsvr32 "c:\Program Files\Common Files\Microsoft Shared\VC\msdia80.dll"
@@ -478,4 +483,3 @@ The following steps were required from the breakpad checkout directory:
 
 * `cd src/processor`
 * `cd `
-
