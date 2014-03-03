@@ -485,3 +485,14 @@ The following steps were required from the breakpad checkout directory:
 # General Notes
 
 * Because of the placements of symbol files on Windows, I recommend to do analysis of dump files on Linux machine. The stack walker allows you to view dumps generated on any operating system, as long as you have the correct symbol files for the OS in place.
+
+* When using this approach to get crash reports from end users which will use release builds, we need to make sure the .pdb files on Windows are generated in order to do symbol exporting on the release libraries etc. To ensure that this happens, add the following to the .pro files or all libraries and executables:
+
+```
+# The following makes sure .pdb files are generated in release mode in order to analyze crash reports:
+win32-msvc* {
+    QMAKE_LFLAGS_RELEASE +=/MAP
+    QMAKE_CFLAGS_RELEASE += /Zi
+    QMAKE_LFLAGS_RELEASE +=/debug /opt:ref
+}
+```
