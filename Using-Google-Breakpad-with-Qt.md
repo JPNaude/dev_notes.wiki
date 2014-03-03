@@ -491,8 +491,8 @@ The following steps were required from the breakpad checkout directory:
 ```
 # The following makes sure .pdb files are generated in release mode in order to analyze crash reports:
 win32-msvc* {
-    QMAKE_LFLAGS_RELEASE +=/MAP
+    QMAKE_LFLAGS_RELEASE += /MAP
     QMAKE_CFLAGS_RELEASE += /Zi
-    QMAKE_LFLAGS_RELEASE +=/debug /opt:ref
+    QMAKE_LFLAGS_RELEASE += /debug /opt:ref
 }
 ```
