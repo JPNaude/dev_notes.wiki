@@ -462,16 +462,16 @@ Breakpad does however contains a small application which is intended to make sen
 
 `2014-02-26 11:49:53: simple_symbol_supplier.cc:171: INFO: No symbol file at foo.sym/foo.pdb/BD6D3E40BCF34C77861B0EADF13A901C69/foo.sym`
 
-* To fix it (sure there must be a better way, but must still figure it out) I had to do the following:
+* To fix it you need to place the symbols in a specific directory structure. For example:
 
 1. Create directory in the `binaries` directory called `foo.pdb`.
 2. Inside this new directory, create another directory called (notice that I tood the hex characters from the above message) `BD6D3E40BCF34C77861B0EADF13A901C69`.
 3. Copy the symbol file into this new directory.
 4. Rerun the stack walk application like this: `minidump_stackwalk.exe ./foo.dmp .`
 
-* Looking at the output of `minidump_stackwalk.exe` now shows correct file numbers for the code in the Qt application.
+See "Notes on the directory structure required in order to use minidump_stackwalk" at the end of this document for more information on the required symbols directory structure.
 
-Still investigating how to optimize and understand this process better. 
+* Looking at the output of `minidump_stackwalk.exe` now shows correct file numbers for the code in the Qt application.
 
 ## Linux
 
@@ -480,11 +480,11 @@ For this I used the "Get the debugging symbols" section on [http://www.chromium.
 The following steps were required from the breakpad checkout directory:
 
 * `cd src/processor`
-* `cd `
+* Build it. 
+
+After building, you can run `minidump_stackwalk` providing it with the .dmp file as well as the path to the symbols. See "Notes on the directory structure required in order to use minidump_stackwalk" at the end of this document for more information on the required symbols directory structure.
 
 # General Notes
-
-* Because of the placements of symbol files on Windows, I recommend to do analysis of dump files on Linux machine. The stack walker allows you to view dumps generated on any operating system, as long as you have the correct symbol files for the OS in place.
 
 * When using this approach to get crash reports from end users which will use release builds, we need to make sure the .pdb files on Windows are generated in order to do symbol exporting on the release libraries etc. To ensure that this happens, add the following to the .pro files or all libraries and executables:
 
@@ -495,4 +495,15 @@ win32-msvc* {
     QMAKE_CFLAGS_RELEASE += /Zi
     QMAKE_LFLAGS_RELEASE += /debug /opt:ref
 }
+```
+
+* Notes on the directory structure required in order to use minidump_stackwalk:
+
+In order to use these symbols with the minidump_stackwalk tool, you will need to place them in a specific directory structure. The first line of the symbol file contains the information you need to produce this directory structure, for example (your output will vary):
+
+```
+$ head -n1 test.sym
+MODULE Linux x86_64 6EDC6ACDB282125843FD59DA9C81BD830 test
+$ mkdir -p ./symbols/test/6EDC6ACDB282125843FD59DA9C81BD830
+$ mv test.sym ./symbols/test/6EDC6ACDB282125843FD59DA9C81BD830
 ```
