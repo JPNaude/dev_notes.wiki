@@ -499,7 +499,7 @@ win32-msvc* {
 
 * Notes on the directory structure required in order to use minidump_stackwalk:
 
-In order to use these symbols with the minidump_stackwalk tool, you will need to place them in a specific directory structure. To see where they should be placed, you can do the following (note that you need to run it from within the symbols directory otherwise it does not work):
+In order to use these symbols with the `minidump_stackwalk` tool, you will need to place them in a specific directory structure. To see where they should be placed, you can do the following (note that you need to run it from within the symbols directory otherwise it does not work):
 
 ```
 $ cd <symbols_path>
@@ -543,3 +543,7 @@ do
     echo "$symbol_file -> $dest_dir/$symbol_file"
 done
 ```
+
+Note that a couple of things can go wrong here:
+1. First of all, when exporting your symbols make sure to specify the actual library paths to `dump_syms`, not any symbolic links.
+2. For me, the hex code in the first line of some libraries was different to the hex code which was actually listed in the `grep "No symbols"` output and I had to manually fix it. Not sure why this is the case.
