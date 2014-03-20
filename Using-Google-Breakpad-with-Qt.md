@@ -511,13 +511,14 @@ $ mv test.sym ./symbols/test/6EDC6ACDB282125843FD59DA9C81BD830
 Obviously it makes sense to automate the process for bigger applications where multiple symbol files are involved. The bash script below will move all .sym files found in the directory from which it is called to the correct places:
 
 ```
-for file in *.sym
+for symbol_file in *.sym
 do
-    file_info=$(head -n1 $file)
+    file_info=$(head -n1 $symbol_file)
     IFS=' ' read -a splitlist <<< "${file_info}"
-    dest_dir=./${splitlist[4]}/${splitlist[3]}
+    basefilename=${symbol_file:0:${#symbol_file} - 4}
+    dest_dir=$basefilename/${splitlist[3]}
     mkdir -p $dest_dir
-    mv $file $dest_dir 
-    echo "$file -> $dest_dir"
+    mv $symbol_file $dest_dir
+    echo "$symbol_file -> $dest_dir/$symbol_file"
 done
 ```
