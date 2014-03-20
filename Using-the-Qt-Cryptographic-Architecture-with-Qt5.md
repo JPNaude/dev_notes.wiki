@@ -150,7 +150,6 @@ Where the path obviously pointed to my Qt5 install.
   * It found Open SSL
 
 ```
--- Found Doxygen: d:/tools/doxygen/bin/doxygen.exe (found version "1.8.6") 
 -- Building with Qt5 support
 .
 .
