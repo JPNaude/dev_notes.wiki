@@ -477,10 +477,10 @@ See "Notes on the directory structure required in order to use minidump_stackwal
 
 For this I used the "Get the debugging symbols" section on [http://www.chromium.org/developers/decoding-crash-dumps](http://www.chromium.org/developers/decoding-crash-dumps) as a reference.
 
-The following steps were required from the breakpad checkout directory:
+The following steps were required from within the breakpad checkout directory:
 
-* `cd src/processor`
-* Build it. 
+* `./configure && make`
+* `minidump_stackwalk` can be found in /src/processor
 
 After building, you can run `minidump_stackwalk` providing it with the .dmp file as well as the path to the symbols. See "Notes on the directory structure required in order to use minidump_stackwalk" at the end of this document for more information on the required symbols directory structure.
 
