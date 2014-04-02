@@ -26,7 +26,15 @@ There are also alternative tools to do the conversion, see [this post](http://st
 lconvert -locations relative <file>.po -o <file>.ts
 ```
 
-At this point, it is worth to mention that the things mentioned in the last bullet of the previous section can mess things up. Luckily `lconvert` give line numbers where problems are found and they can normally be easily fixed.
+At this point, it is worth to mention that the things mentioned in the last bullet of the previous section can mess things up. Luckily `lconvert` give line numbers where problems are found and they can normally be easily fixed. For example:
+
+```
+PO parsing error: invalid escape '\σ' (line 1792).
+PO parsing error: invalid escape '\µ' (line 1805).
+PO parsing error: invalid escape '\ ' (line 1850).
+PO parsing error: invalid escape '\ ' (line 1850).
+PO parsing error: invalid escape '\ ' (line 1850).
+```
 
 * Once all issues were solved, open the generated .ts file in Qt Linguist and do some checks on it before running it through `lrelease`.
 
