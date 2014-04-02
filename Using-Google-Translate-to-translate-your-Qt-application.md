@@ -41,5 +41,4 @@ PO parsing error: invalid escape '\ ' (line 1850).
 ### Lessons learned
 
 * Google Translate Toolkit should really be used as a helper tool to accelerate the translation process. For high quality translations a native language speaker should review the actual translations.
-* 
  
