@@ -482,7 +482,13 @@ The following steps were required from within the breakpad checkout directory:
 * `./configure && make`
 * `minidump_stackwalk` can be found in /src/processor
 
-After building, you can run `minidump_stackwalk` providing it with the .dmp file as well as the path to the symbols. See "Notes on the directory structure required in order to use minidump_stackwalk" at the end of this document for more information on the required symbols directory structure.
+After building, you can run `minidump_stackwalk` providing it with the .dmp file as well as the path to the symbols. For example:
+
+```
+minidump_stackwalk foo.dmp ./symbols 2>&1 > foo_stackwalk.txt
+```
+
+See "Notes on the directory structure required in order to use minidump_stackwalk" at the end of this document for more information on the required symbols directory structure.
 
 # General Notes
 
