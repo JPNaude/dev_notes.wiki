@@ -1,6 +1,6 @@
 Sometimes you can end up with a message like this in your Jenkins master node's status page:
 
-Disk space is too low. Only 0.519GB left on /tmp.
+``Disk space is too low. Only 0.519GB left on /tmp.``
 
 One possible fix is to change the temporary directory of the master node. This page describes how to do that on Ubuntu 12.04 (or one way at least, could not find another way which actually works)
 
