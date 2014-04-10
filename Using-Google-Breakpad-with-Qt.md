@@ -453,7 +453,8 @@ I'm not sure if it is possible to properly analyze the dumps using the build in 
 
 Breakpad does however contains a small application which is intended to make sense out of the dump files.
 
-* In the breakpad checkout, go to `src\tools\windows\binaries`. 
+* Download `minidump_stackwalk.exe` from [here](http://hg.mozilla.org/build/tools/raw-file/755e58ebc9d4/breakpad/win32/minidump_stackwalk.exe)
+* Note that this .exe needs the same cygwin dependencies mentioned in the Windows section of "Exporting the application's symbols".
 * Launch the `minidump_stackwalk.exe` with the dump file. 
 
 `minidump_stackwalk.exe ./foo.dmp foo.sym`
