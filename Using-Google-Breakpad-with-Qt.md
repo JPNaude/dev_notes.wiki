@@ -455,9 +455,9 @@ Breakpad does however contains a small application which is intended to make sen
 
 * Download `minidump_stackwalk.exe` from [here](http://hg.mozilla.org/build/tools/raw-file/755e58ebc9d4/breakpad/win32/minidump_stackwalk.exe)
 * Note that this .exe needs the same cygwin dependencies mentioned in the Windows section of "Exporting the application's symbols".
-* Launch the `minidump_stackwalk.exe` with the dump file. 
+* Launch the `minidump_stackwalk.exe` with the dump file and pipe the output to `foo.txt`:
 
-`minidump_stackwalk.exe ./foo.dmp foo.sym`
+` minidump_stackwalk.exe -m foo.dmp symbols > foo.txt 2>&1`
 
 * The above command prints a bunch of very useful information to help debug crashes (loaded modules, details of OS on which crash happened, reason for the crash, stack traces for all active threads). I noticed that the stack trace did not contain line numbers which indicates that the debug symbols was not correctly loaded. Inspecting the top part of the output I found this line:
 
