@@ -403,9 +403,11 @@ Exporting of the application symbols is OS dependent as far as I can tell.
 
 ## Windows
 
-* In the breakpad checkout, go to `src\tools\windows\binaries`. The `dump_syms.exe` application does the exporting for us. I had numerous issues in order to get `dump_syms` to work. Launching it greeted me with the following output: `CoCreateInstance CLSID_DiaSource failed (msdia80.dll unregistered?)`
+* In the breakpad checkout, go to `src\tools\windows\binaries`. The `dump_syms.exe` application does the exporting for us. I had numerous issues in order to get `dump_syms` to work, especially for older versions. Finally I managed to get it working with the latest rev. 1291 of Breakpad repository. 
 
-To fix it the following worked for me (fix obtained from [here](http://www.chromium.org/developers/decoding-crash-dumps) under the "Decoding Windows crash dumps on Linux" section):
+* If you don't have MSVC 2013 available on you system (more specifically msdia120.dll) you will be greeded with the following output when attempting to use dump_syms: `CoCreateInstance CLSID_DiaSource failed (msdia*.dll unregistered?)`
+
+To fix it, download MSVC 2013 Express Edition and install it. For older versions of `dump_syms` you will require older versions of `msdia*.dll` as well. To get older version to work, following the steps below:
 
 1. Download a copy of [msdia80.dll](http://www.dllme.com/download/dll-file/205365c3e4aa138c800936bdeca56c0f/msdia80.dll) and put it in `c:\Program Files\Common Files\Microsoft Shared\VC`.
 2. Download a version of dump_syms built against MSVC9 [here](https://bug669384.bugzilla.mozilla.org/attachment.cgi?id=545295) into the `binaries` directory and rename the file to `dump_sums_vc9.exe`. It is also possible to build dump_syms manually, but I did not attempt it.
@@ -457,7 +459,7 @@ Breakpad does however contains a small application which is intended to make sen
 * Note that this .exe needs the same cygwin dependencies mentioned in the Windows section of "Exporting the application's symbols".
 * Launch the `minidump_stackwalk.exe` with the dump file and pipe the output to `foo.txt`:
 
-` minidump_stackwalk.exe -m foo.dmp symbols > foo.txt 2>&1`
+` minidump_stackwalk.exe foo.dmp symbols > foo.txt 2>&1`
 
 * The above command prints a bunch of very useful information to help debug crashes (loaded modules, details of OS on which crash happened, reason for the crash, stack traces for all active threads). I noticed that the stack trace did not contain line numbers which indicates that the debug symbols was not correctly loaded. Inspecting the top part of the output I found this line:
 
