@@ -16,15 +16,6 @@ The details in this section are applicable to a 64-bit Windows 7 machine with Qt
 
 ### Building QCA on Windows
 
-The steps are (from \INSTALL):
-
-```
-cmake .
-make
-make install
-/sbin/ldconfig, if necessary
-```
-
 * Run CMake on /CMakeLists.txt. I've used Qt Creator and set the build directory to be the same as the repository in the Qt Creator CMake Wizard. The CMake log will contain some important information:
   * It found Doxygen
   * Its being built with Qt5 support.
