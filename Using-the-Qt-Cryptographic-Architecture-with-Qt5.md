@@ -108,7 +108,7 @@ make install
 The first go indicates that Qt could not be found:
 
 ```
-plunify@SGLAB64:~/qt/qca$ cmake .
+~/qt/qca$ cmake .
 -- The C compiler identification is GNU
 -- The CXX compiler identification is GNU
 -- Check for working C compiler: /usr/bin/gcc
