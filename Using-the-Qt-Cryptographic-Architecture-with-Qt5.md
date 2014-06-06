@@ -103,7 +103,7 @@ make install
 /sbin/ldconfig, if necessary
 ```
 
-* Run CMake on /CMakeLists.txt: cmake .
+* Run CMake on /CMakeLists.txt: ``cmake .``
 
 The first go indicates that Qt could not be found:
 
@@ -134,11 +134,23 @@ To fix this, I had to add the following line right to the top of the CMakeLists.
 set (CMAKE_PREFIX_PATH "/opt/Qt/5.1.0/gcc_64")
 ```
 
-Where the path obviously pointed to my Qt5 install.
+Where the path pointed to my Qt5 install.
+
+* If libnss2 is was not found on your system, it will also print the following:
+
+```
+.
+.
+-- PKGCONFIG() indicates that nss is not installed (install the package which contains nss.pc if you want to support this feature)
+.
+.
+```
+
+To fix that, do the following: `sudo apt-get install libnss3-dev`
 
 * Run cmake again. The CMake log will now contain some important information:
   * Its being built with Qt5 support.
-  * It found Open SSL
+  * It found Open SSL.
 
 ```
 -- Building with Qt5 support
@@ -152,15 +164,15 @@ Where the path obviously pointed to my Qt5 install.
 etc.
 ```
 
-* Next, run "make".
-* After it built, cd into /bin and run "./qcatool version". You should see something like this:
+* Next, run ``make``.
+* After it built, cd into /bin and run ``./qcatool version``. You should see something like this:
 
 ```
 qcatool version 2.1.0 by Justin Karneges
 Using QCA version 2.1.0
 ```
 
-* Next, run: "./qcatool plugins". You should see something like this:
+* Next, run: ``./qcatool plugins``. You should see something like this:
 
 ```
 Qt Library Paths:
@@ -170,8 +182,8 @@ Available Providers:
   (none)
 ```
 
-* To fix the (none) under providers, we need to copy the /lib/qca/crypto directory into /bin. Thus, from within /bin use "cp ../lib/qca/crypto/ . -r". 
-* Run "./qcatool plugins" again:
+* To fix the (none) under providers, we need to copy the /lib/qca/crypto directory into /bin. Thus, from within /bin use ``cp ../lib/qca/crypto/ . -r``. 
+* Run ``./qcatool plugins`` again:
 
 ```
 Qt Library Paths:
