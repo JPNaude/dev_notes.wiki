@@ -9,7 +9,7 @@ The details in this section are applicable to a 64-bit Windows 7 machine with Qt
 ### Getting Started & Environment Setup
 
 * We assume Qt 5.1.1 and MSVC 2012 is up and ready to use.
-* Git clone it from the following repository: git clone git://anongit.kde.org/qca.git
+* Git clone it from the following repository: `git clone git://anongit.kde.org/qca.git`
 * If you don't have CMake, install it from [http://www.cmake.org/](http://www.cmake.org/). I used CMAKE 2.8.12.
 * If you want documentation to be generated which is recommended since the project website is outdated, install [Doxygen](http://www.stack.nl/~dimitri/doxygen/) before running CMake. The doxyfile generated will automatically enable dot graphs for which [Graphviz](http://www.graphviz.org/) is also required. Furthermore, Latex (I used [Miktex distribution](http://www.miktex.org/)) and [Ghostscript](http://sourceforge.net/projects/ghostscript/files/latest/download) are required in order to generate the documentation.
 * Also, depending on the plugins you want to use, install their dependencies. For the plugin provider of interest here (qca-ossl) the [OpenSSL](http://www.openssl.org/) is enough. For Windows, download binaries [here](http://slproweb.com/products/Win32OpenSSL.html). Make sure to download the developer package. I used a package called [Win64 OpenSSL v1.0.1f](http://slproweb.com/download/Win64OpenSSL-1_0_1f.exe) (16Mb). Make sure that you have the [64-bit Visual C++ 2008 Redistributables](http://www.microsoft.com/en-sg/download/details.aspx?id=15336) installed before you try to run the OpenSSL installer.
@@ -38,12 +38,12 @@ The details in this section are applicable to a 64-bit Windows 7 machine with Qt
 -- Build files have been written to: D:/work/software/public/qca
 ```
 
-* Next run make.
+* Next run `make`.
 * The dlls were not all placed in the expected /bin folder:
   * qca(d).dll is placed in /src
   * qca-ossl(d).dll is placed in /lib/qca/crypto
-* To generate the documentation, I had to edit the generated doxyfile.ini by replacing @CMAKE_SOURCE_DIR@ with the path to the QCA repository. To start generation, just run "doxygen doxyfile.in".
-* To test if the build was successful, run the qcatool.exe in /bin. Running "qcatool plugins" will provide information about available providers:
+* To generate the documentation, I had to edit the generated doxyfile.ini by replacing @CMAKE_SOURCE_DIR@ with the path to the QCA repository. To start generation, just run `doxygen doxyfile.in`.
+* To test if the build was successful, run the `qcatool.exe in /bin`. Running `qcatool plugins` will provide information about available providers:
 
 ```                                    
 Qt Library Paths:                                
@@ -76,9 +76,9 @@ The details in this section are applicable to a 64-bit Ubuntu 12.04 machine with
 ### Getting Started & Environment Setup
 
 * We assume Qt 5.1.0 and GCC is up and ready to use.
-* Install CMake (not at least v2.8.8 is needed to support Qt5, thus for me "sudo apt-get install cmake" did not work yet since that is still v2.8.7). 
-  * Get the latest install package. For example: "wget http://www.cmake.org/files/v2.8/cmake-2.8.12.1-Linux-i386.sh"
-* Check that you have OpenSSL dev libraries install (libssl-dev): apt-cache search libssl | grep SSL
+* Install CMake (not at least v2.8.8 is needed to support Qt5, thus for me `sudo apt-get install cmake` did not work yet since that is still v2.8.7). 
+  * Get the latest install package. For example: `wget http://www.cmake.org/files/v2.8/cmake-2.8.12.1-Linux-i386.sh`
+* Check that you have OpenSSL dev libraries install (libssl-dev): `apt-cache search libssl | grep SSL`
 
 ```
 $ apt-cache search libssl | grep SSL
@@ -89,7 +89,7 @@ libssl1.0.0 - SSL shared libraries
 
 If its not installed, see [this page](https://help.ubuntu.com/community/OpenSSL) for details on how to install it.
 
-* Git clone QCA from the following repository: git clone git://anongit.kde.org/qca.git
+* Git clone QCA from the following repository: `git clone git://anongit.kde.org/qca.git
 * If you are interested in generating the QCA documentation, see the notes on what is required in the "Building on Windows" section.
 
 ### Building QCA on Linux
@@ -103,7 +103,7 @@ make install
 /sbin/ldconfig, if necessary
 ```
 
-* Run CMake on /CMakeLists.txt: ``cmake .``
+* Run CMake on /CMakeLists.txt: `cmake .`
 
 The first go indicates that Qt could not be found:
 
