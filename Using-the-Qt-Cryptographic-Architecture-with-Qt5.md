@@ -43,7 +43,7 @@ The details in this section are applicable to a 64-bit Windows 7 machine with Qt
   * qca(d).dll is placed in /src
   * qca-ossl(d).dll is placed in /lib/qca/crypto
 * To generate the documentation, I had to edit the generated doxyfile.ini by replacing @CMAKE_SOURCE_DIR@ with the path to the QCA repository. To start generation, just run `doxygen doxyfile.in`.
-* To test if the build was successful, run the `qcatool.exe in /bin`. Running `qcatool plugins` will provide information about available providers:
+* To test if the build was successful, run the `qcatool.exe` in /bin. Running `qcatool plugins` will provide information about available providers:
 
 ```                                    
 Qt Library Paths:                                
