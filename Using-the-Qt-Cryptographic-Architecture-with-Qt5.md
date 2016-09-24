@@ -81,7 +81,7 @@ The details in this section are applicable to a 64-bit Ubuntu 12.04 machine with
 * Check that you have OpenSSL dev libraries install (libssl-dev): `apt-cache search libssl | grep SSL`
 
 ```
-$ apt-cache search libssl | grep SSL
+$ apt-cache search libssl | grep ssl
 libssl-dev - SSL development libraries, header files and documentation
 libssl-doc - SSL development documentation documentation
 libssl1.0.0 - SSL shared libraries
