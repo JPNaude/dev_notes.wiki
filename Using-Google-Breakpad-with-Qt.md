@@ -1,5 +1,5 @@
 * [Introduction](#introduction)
-* [Introduction](#integration-into-the-qt-application)
+* [Integration into the Qt application](#integration-into-the-qt-application)
 * [Exporting the application's symbols](#exporting-the-application's-symbols)
   +[Windows](#windows)
   +[Linux](#linux)
