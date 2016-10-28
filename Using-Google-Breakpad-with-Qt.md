@@ -1,11 +1,11 @@
   * [Introduction](#introduction)
   * [Integration into the Qt application](#integration-into-the-qt-application)
-  * [Exporting the application's symbols](#exporting-the-application's-symbols)
+  * [Exporting the application's symbols](#exporting-the-applications-symbols)
     + [Windows](#windows)
     + [Linux](#linux)
   * [Analyzing the minidump](#analyzing-the-minidump)
-    + [Windows](#windows)
-    + [Linux](#linux)
+    + [Windows](#windows-1)
+    + [Linux](#linux-1)
   * [General Notes](#general-notes)
 
 
