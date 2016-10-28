@@ -6,7 +6,7 @@
   * [Analyzing the minidump](#analyzing-the-minidump)
     + [Windows](#windows)
     + [Linux](#linux)
-  *[General Notes](#general-notes)
+  * [General Notes](https://github.com/JPNaude/dev_notes/wiki/Using-Google-Breakpad-with-Qt#General Notes)](#general-notes)
 
 ## Introduction
 
