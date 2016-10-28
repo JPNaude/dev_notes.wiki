@@ -1,8 +1,12 @@
-* [Introduction](#introduction)
-* [Integration into the Qt application](#integration-into-the-qt-application)
-* [Exporting the application's symbols](#exporting-the-application's-symbols)
-  + [Windows](#windows)
-  + [Linux](#linux)
+  * [Introduction](#introduction)
+  * [Integration into the Qt application](#integration-into-the-qt-application)
+  * [Exporting the application's symbols](#exporting-the-application's-symbols)
+    + [Windows](#windows)
+    + [Linux](#linux)
+  * [Analyzing the minidump](#analyzing-the-minidump)
+    + [Windows](#windows)
+    + [Linux](#linux)
+  *[General Notes](#general-notes)
 
 ## Introduction
 
@@ -453,9 +457,9 @@ This command produced some warning, although it did not seem to break anything d
 
 Note that dump_syms uses a library, not the main application.
 
-# Analyzing the minidump
+## Analyzing the minidump
 
-## Windows
+### Windows
 
 I'm not sure if it is possible to properly analyze the dumps using the build in dump analysis applications found in the Debugging Tools for Windows set of tools since as far as I could figure out the Windows dump and Breakpad formats does not match exactly. 
 
@@ -482,7 +486,7 @@ See "Notes on the directory structure required in order to use minidump_stackwal
 
 * Looking at the output of `minidump_stackwalk.exe` now shows correct file numbers for the code in the Qt application.
 
-## Linux
+### Linux
 
 For this I used the "Get the debugging symbols" section on [http://www.chromium.org/developers/decoding-crash-dumps](http://www.chromium.org/developers/decoding-crash-dumps) as a reference.
 
@@ -499,7 +503,7 @@ minidump_stackwalk foo.dmp ./symbols 2>&1 > foo_stackwalk.txt
 
 See "Notes on the directory structure required in order to use minidump_stackwalk" at the end of this document for more information on the required symbols directory structure.
 
-# General Notes
+## General Notes
 
 * When using this approach to get crash reports from end users which will use release builds, we need to make sure the .pdb files on Windows are generated in order to do symbol exporting on the release libraries etc. To ensure that this happens, add the following to the .pro files or all libraries and executables:
 
