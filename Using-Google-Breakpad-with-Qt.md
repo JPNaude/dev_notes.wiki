@@ -1,4 +1,8 @@
 * [Introduction](#introduction)
+* [Introduction](#integration-into-the-qt-application)
+* [Exporting the application's symbols](#exporting-the-application's-symbols)
+  +[Windows](#windows)
+  +[Linux](#linux)
 
 ## Introduction
 
@@ -10,7 +14,7 @@ The implementation is roughly based on [this blog post](http://blog.inventic.eu/
 
 If something is wrong in the article or if I am not understanding something correctly, please file a bug against this article or feel free to edit the wiki page. 
 
-# Integration into the Qt application
+## Integration into the Qt application
 
 * Svn checkout the Google Breakpad sources:
 
@@ -399,11 +403,11 @@ int main(int argc, char *argv[]) {
 * Run the application. It will crash and produce crash dump file in the path specified during the Init call. 
 * The above dump file + the symbol file (see next section) is used to debug the crash (see last section).
 
-# Exporting the application's symbols
+## Exporting the application's symbols
 
 Exporting of the application symbols is OS dependent as far as I can tell. 
 
-## Windows
+### Windows
 
 * In the breakpad checkout, go to `src\tools\windows\binaries`. The `dump_syms.exe` application does the exporting for us. I had numerous issues in order to get `dump_syms` to work, especially for older versions. Finally I managed to get it working with the latest rev. 1291 of Breakpad repository. 
 
@@ -428,7 +432,7 @@ c:\Windows\system32\regsvr32 "c:\Program Files\Common Files\Microsoft Shared\VC\
 
 * That's it. This .sym file will be used when analyzing the minidump.
 
-## Linux
+### Linux
 
 For this I used the "Get the debugging symbols" section on [http://www.chromium.org/developers/decoding-crash-dumps](http://www.chromium.org/developers/decoding-crash-dumps) as a reference.
 
