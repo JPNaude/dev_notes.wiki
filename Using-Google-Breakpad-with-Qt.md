@@ -9,6 +9,7 @@
   * [General Notes](https://github.com/JPNaude/dev_notes/wiki/Using-Google-Breakpad-with-Qt#General Notes)
 
 ## Introduction
+===============
 
 Google Breakpad is a cross platform crash handler which generates minidumps when your application crash. Users can send these minidumps to you and it contains valuable information allowing you to figure out why it crashed on them. More information on the [Google Breakpad](https://chromium.googlesource.com/breakpad/breakpad/) project page.
 
