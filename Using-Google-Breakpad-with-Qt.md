@@ -483,7 +483,7 @@ Breakpad does however contains a small application which is intended to make sen
 3. Copy the symbol file into this new directory.
 4. Rerun the stack walk application like this: `minidump_stackwalk.exe ./foo.dmp .`
 
-See "Notes on the directory structure required in order to use minidump_stackwalk" at the end of this document for more information on the required symbols directory structure.
+See [Notes on the directory structure required in order to use minidump_stackwalk](#general-notes) at the end of this document for more information on the required symbols directory structure.
 
 * Looking at the output of `minidump_stackwalk.exe` now shows correct file numbers for the code in the Qt application.
 
