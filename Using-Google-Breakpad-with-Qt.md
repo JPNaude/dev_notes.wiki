@@ -405,7 +405,7 @@ int main(int argc, char *argv[]) {
 }
 ```
 
-* Run the application. It will crash and produce crash dump file in the path specified during the Init call. 
+* Run the application. It will crash and produce crash dump file in the path specified during the Init call.(you can check the dump path at next startup for sending crash report including your dump file) 
 * The above dump file + the symbol file (see next section) is used to debug the crash (see last section).
 
 ## Exporting the application's symbols
